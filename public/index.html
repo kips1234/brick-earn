@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brick Earn</title>
+<style>
+:root{--bg:#E6F4EA;--ink:#073D21;--card:#fff;--line:#b9d8c3;--green:#0E7A3E;--yellow:#FFD21F;--on-y:#073D21;--mute:#3f6a52;--bad:#B3261E;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#062915;--ink:#EAF7EE;--card:#0B3A20;--line:#1c5b36;--green:#2FBF71;--mute:#9cc9ae;--bad:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#062915;--ink:#EAF7EE;--card:#0B3A20;--line:#1c5b36;--green:#2FBF71;--mute:#9cc9ae;--bad:#FF8A80;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:0 16px 24px}
+h2{font-size:1.4rem;font-weight:800;margin:0 0 6px}
+p{color:var(--mute);line-height:1.5;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:0 0 6px;font-size:.9rem}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:13px 16px}
+.pri{background:var(--yellow);color:var(--on-y);width:100%;font-size:1.05rem;font-weight:800}
+.gh{background:transparent;color:inherit;padding:6px 8px;text-decoration:underline}
+.seg{display:flex;gap:8px;margin-bottom:14px}
+.seg button{flex:1;background:var(--card);color:var(--ink);border:1.5px solid var(--line);padding:11px 6px}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.yn button{font-size:1.5rem;font-weight:800;padding:20px;background:var(--card);border:2.5px solid var(--line);color:var(--ink)}
+.yn button.on{background:var(--yellow);border-color:var(--green);color:var(--on-y)}
+.q{font-size:1.25rem;font-weight:600;line-height:1.35;margin:4px 0 0;color:var(--ink)}
+.tag{display:inline-block;background:var(--yellow);color:var(--on-y);border-radius:99px;padding:3px 10px;font-weight:600;font-size:.82rem}
+.bal{font-size:2rem;font-weight:800;margin:2px 0 10px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.msg{font-weight:600;color:var(--bad);min-height:1.2em;margin:0 0 10px}
+.ok{color:var(--green);font-weight:600}.neg{color:var(--bad)}
+.note{font-size:.8rem;color:var(--mute);text-align:center}
+.strip{background:#555;color:#fff;margin:0 -16px;padding:12px 16px;display:flex;justify-content:space-between;font-weight:600;cursor:pointer}.strip span+span{opacity:.8;font-weight:400}
+.hdr{background:var(--green);color:#fff;margin:0 -16px 12px;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:5px solid var(--yellow)}
+.hdr button{background:transparent;color:#fff;padding:6px 8px;font-size:.78rem;display:flex;flex-direction:column;align-items:center;min-width:70px}.hdr b{font-size:1.3rem;line-height:1.1}
+.logo{font-weight:800;font-size:1.35rem}
+.chips{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 12px;padding:6px 16px}
+.chips button{flex:0 0 auto;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:9px 14px;position:relative}
+.chips button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.chips i{position:absolute;top:2px;right:4px;width:9px;height:9px;border-radius:50%;background:#e53935}
+.promo{background:var(--yellow);color:var(--on-y);border-radius:16px;padding:16px;margin-bottom:14px}.promo b{display:block;font-size:1.3rem;font-weight:800}
+.bnav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--green);display:flex;justify-content:space-around;align-items:flex-end;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;border-top:3px solid var(--yellow)}
+.bnav button{background:transparent;color:#fff;font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;padding:6px 2px;opacity:.85}
+.bnav button.on{opacity:1;color:var(--yellow)}
+.bnav em{font-style:normal;font-size:1.3rem}
+.bnav .slip em{background:var(--yellow);color:var(--on-y);width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-top:-22px;border:3px solid var(--bg)}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+.pop .card{max-width:360px;width:100%;text-align:center;margin:0;border:3px solid var(--yellow)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+  const MIN=10,MIN_WD=100;
+const CATS=["Farming","Crops","Livestock","Weather","International Markets","Science","Sports","Geography","History","General"];
+const ICON={Farming:"🌾",Crops:"🌽",Livestock:"🐄",Weather:"⛅","International Markets":"💹",Science:"🔬",Sports:"⚽",Geography:"🗺️",History:"📜",General:"🎯"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kes=n=>"KSh "+Math.round(n||0).toLocaleString();
+let T=null;try{T=localStorage.getItem("be_token")}catch(e){}
+const S={me:null,round:null,mine:[],pool:[],hist:[],tx:[],wd:[],awd:[],sum:null,page:"home",tab:"live",mode:"demo",area:null,pick:null,msg:"",ok:"",auth:"in",busy:false,amt:"",qt:""};
+
+async function api(path,method,body){
+  const r=await fetch("/api/"+path,{method:method||"GET",headers:Object.assign({"Content-Type":"application/json"},T?{Authorization:"Bearer "+T}:{}),body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401&&T){T=null;try{localStorage.removeItem("be_token")}catch(e){}S.me=null}
+  if(!r.ok)throw new Error(d.error||"Something went wrong. Try again.");
+  return d;
+}
+async function load(){
+  try{
+    S.me=await api("me");
+    const x=await Promise.all([api("round"),api("history"),api("tx"),api("my/withdrawals")]);
+    S.round=x[0].round;S.mine=x[0].mine||[];S.pool=x[0].pool||[];S.hist=x[1];S.tx=x[2];S.wd=x[3];
+    if(S.me.is_admin){const y=await Promise.all([api("admin/withdrawals"),api("admin/summary")]);S.awd=y[0];S.sum=y[1]}
+  }catch(e){if(S.me)S.msg=e.message}
+  render();
+}
+
+function render(){
+  const app=$("app");
+  if(!T){app.innerHTML=authView();return}
+  if(!S.me){app.innerHTML=`<div class="hdr"><div class="logo" style="margin:auto">Brick Earn</div></div><div class="card"><h2>Connecting…</h2><p>The server may take a minute to wake up.</p><button class="pri" data-a="retry">Try again</button></div>`;return}
+  app.innerHTML=S.me.is_admin?adminView():shell();
+}
+function authView(){
+  const up=S.auth==="up";
+  return `<div class="hdr"><div class="logo" style="margin:auto">Brick Earn</div></div>
+  <div class="seg"><button data-a="tab_up" class="${up?"on":""}">Create account</button><button data-a="tab_in" class="${up?"":"on"}">Sign in</button></div>
+  <div class="card"><label for="id">Email address or phone number</label><input id="id" autocomplete="username">
+  ${up?`<label for="ph">Phone number (for text messages)</label><input id="ph" type="tel" inputmode="tel">`:""}
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="At least 6 characters">
+  <p class="msg">${esc(S.msg)}</p><button class="pri" data-a="go">${up?"Create account":"Sign in"}</button></div>
+  <p class="note">New accounts get KSh 1,000 demo money to learn with.</p>`;
+}
+function winPop(){
+  const s=S.me.seen||0,w={demo:0,real:0};
+  S.hist.forEach(r=>{if(r.mode&&r.closed>s&&r.ans===r.correct&&r.payout>0)w[r.mode]+=r.payout});
+  if(!w.demo&&!w.real)return"";
+  return `<div class="pop"><div class="card"><div style="font-size:3rem">🎉</div><h2>You won!</h2>${w.real?`<p class="ok" style="font-size:1.3rem"><b>${kes(w.real)}</b> added to your real balance</p>`:""}${w.demo?`<p>${kes(w.demo)} added to your demo balance</p>`:""}<button class="pri" data-a="seen">Great</button></div></div>`;
+}
+function liveView(){
+  const R=S.round;
+  if(!R)return `<div class="card"><h2>No round open</h2><p>The admin will open a round soon. Check back shortly.</p></div>`;
+  const e=S.mine.find(x=>x.mode===S.mode);
+  let h=`<div class="seg"><button data-a="mode" data-m="demo" class="${S.mode==="demo"?"on":""}">Demo</button><button data-a="mode" data-m="real" class="${S.mode==="real"?"on":""}">Real money</button></div>
+  <div class="card"><span class="tag">${esc(R.cat)}</span><p class="q">${esc(R.q)}</p><p style="margin:10px 0 0">${S.mode==="demo"?"Demo":"Real"} balance: <b>${kes(S.me[S.mode])}</b></p></div>`;
+  if(e)return h+`<div class="card"><p style="margin:0">Locked in: <b>${e.ans?"Yes":"No"}</b> with ${kes(e.stake)}. Wait for the admin to close the round.</p></div>`;
+  return h+`<div class="card"><div class="yn"><button data-a="yes" class="${S.pick===true?"on":""}">Yes</button><button data-a="no" class="${S.pick===false?"on":""}">No</button></div>
+  <label for="amt">Amount to play with (min ${kes(MIN)})</label><input id="amt" type="number" inputmode="numeric" value="${esc(S.amt||MIN)}">
+  <p class="msg">${esc(S.msg)}</p><button class="pri" data-a="join">Proceed</button></div>`;
+}
+function closedRounds(){const m={};S.hist.forEach(r=>{m[r.id]=r});return Object.values(m).sort((a,b)=>b.id-a.id).slice(0,15)}
+function closedView(){
+  const L=closedRounds();
+  return `<div class="card"><h2>Closed rounds</h2>`+(L.length?L.map(x=>`<div class="row"><span><span class="tag">${esc(x.cat)}</span><br>${esc(x.q)}<br><small>${new Date(x.closed).toLocaleString()}</small></span><b>${x.correct?"Yes":"No"}</b></div>`).join(""):"<p>No closed rounds yet.</p>")+`</div>`;
+}
+function resultsView(){
+  const L=S.hist.filter(r=>r.mode).slice(0,20);
+  return `<div class="card"><h2>My results</h2>`+(L.length?L.map(r=>{const n=r.payout-r.stake;return `<div class="row"><span>${esc(r.q)}<br><small>${r.mode} · ${r.ans===r.correct?"Correct":"Wrong"}</small></span><b class="${n>0?"ok":n<0?"neg":""}">${n>0?"+":n<0?"\u2212":""}${kes(Math.abs(n))}</b></div>`}).join(""):"<p>No results yet. Play a round to see how you did.</p>")+`</div>`;
+}
+const areasView=()=>`<div class="card"><h2>Areas</h2>`+CATS.map(c=>`<div class="row"><span>${ICON[c]} ${c}${S.round&&S.round.cat===c?" · live":""}</span><button data-a="area" data-c="${c}">Open</button></div>`).join("")+`</div>`;
+const accView=()=>`<div class="card"><h2>Account</h2><div class="row"><span>Signed in as</span><b>${esc(S.me.ident)}</b></div><div class="row"><span>Phone</span><b>${esc(S.me.phone)}</b></div><br><button class="pri" data-a="out">Sign out</button></div>`;
+function mineView(){
+  const R=S.round;
+  return `<div class="card"><h2>My entries</h2>`+(R&&S.mine.length?S.mine.map(x=>`<div class="row"><span>${esc(R.q)}<br><small>${x.mode} · ${x.ans?"Yes":"No"}</small></span><b>${kes(x.stake)}</b></div>`).join(""):"<p>No open entries. Pick an area and answer a question.</p>")+`</div>`;
+}
+function walletView(){
+  return `<div class="card"><p style="margin:0">Real balance</p><div class="bal">${kes(S.me.real)}</div>
+  <label for="tamt">Test deposit (M-Pesa comes next)</label><input id="tamt" type="number" inputmode="numeric" value="100"><button class="pri" data-a="addtest">Add test money</button>
+  <label for="wamt" style="margin-top:14px">Withdraw to M-Pesa (min ${kes(MIN_WD)})</label><input id="wamt" type="number" inputmode="numeric" value="100">
+  <p class="msg">${esc(S.msg)}</p>${S.ok?`<p class="ok">${esc(S.ok)}</p>`:""}<button class="pri" data-a="wd">Request withdrawal</button>
+  ${S.wd.map(w=>`<div class="row"><span>Withdrawal ${kes(w.amt)}</span><b>${esc(w.status)}</b></div>`).join("")}</div>
+  <div class="card"><h2>Transactions</h2>`+(S.tx.length?S.tx.map(x=>`<div class="row"><span>${esc(x.label)}<br><small>${new Date(x.t).toLocaleString()}</small></span><b class="${x.amt>0?"ok":x.amt<0?"neg":""}">${x.amt>0?"+":x.amt<0?"\u2212":""}${kes(Math.abs(x.amt))}</b></div>`).join(""):"<p>No transactions yet. Deposits and withdrawals will show here.</p>")+`</div>`;
+  }function shell(){
+  const R=S.round;let body;
+  if(S.page==="tx")body=walletView();else if(S.page==="mine")body=mineView();else if(S.page==="areas")body=areasView();else if(S.page==="acct")body=accView();
+  else if(S.tab==="closed")body=closedView();else if(S.tab==="results")body=resultsView();
+  else if(S.area&&(!R||R.cat!==S.area))body=`<div class="card"><h2>No ${esc(S.area)} round</h2><p>${R?"The live round is in "+esc(R.cat)+".":"The admin has not opened a round yet."}</p><button class="pri" data-a="area" data-c="">Show all areas</button></div>`;
+  else body=liveView();
+  const pool=S.pool.filter(x=>x.mode==="real").reduce((s,x)=>s+x.total,0);
+  const nb=(p,ic,t,c)=>`<button data-a="page" data-p="${p}" class="${c||""}${S.page===p?" on":""}"><em>${ic}</em>${t}</button>`;
+  const chip=(c,on,dot)=>`<button data-a="area" data-c="${c}" class="${on?"on":""}">${c?ICON[c]+" "+c:"🏠 Home"}${dot?"<i></i>":""}</button>`;
+  const tabs=S.page==="home"?`<div class="seg">${[["live","Live now"],["closed","Closed rounds"],["results","Results"]].map(t=>`<button data-a="htab" data-t="${t[0]}" class="${S.tab===t[0]?"on":""}">${t[1]}</button>`).join("")}</div>`:"";
+  return winPop()+`<div class="strip" data-a="dep"><span>Deposit via M-Pesa</span><span>Tap to deposit</span></div>
+  <div class="hdr"><button data-a="page" data-p="acct"><b>☰</b>Menu</button><div class="logo">Brick Earn</div><button data-a="page" data-p="tx"><b>👤</b>${S.mode==="demo"?"Demo ":""}${Math.round(S.me[S.mode]).toLocaleString()}/-</button></div>
+  <div class="chips">${chip("",!S.area,false)}${CATS.map(c=>chip(c,S.area===c,R&&R.cat===c)).join("")}</div>
+  <div class="promo"><b>Play. Answer. Earn.</b>${R?"Round live in "+esc(R.cat)+" · real pool "+kes(pool):"Next round coming soon"}</div>
+  <div style="padding-bottom:96px">${tabs}${body}</div>
+  <div class="bnav">${nb("home","🏠","Home")}${nb("areas","🌾","Areas")}${nb("mine",S.mine.length,"Slip","slip")}${nb("tx","💳","Wallet")}${nb("acct","👤","Account")}</div>`;
+}
+function adminView(){
+  const R=S.round;
+  let h=`<div class="hdr"><div style="width:70px"></div><div class="logo">Brick Earn</div><button data-a="out">Sign out</button></div>`;
+  if(!R)h+=`<div class="card"><h2>Open a round</h2><label for="cat">Area</label><select id="cat">${CATS.map(c=>`<option>${c}</option>`).join("")}</select>
+  <label for="qt">Yes or no question</label><textarea id="qt" rows="3">${esc(S.qt)}</textarea><p class="msg">${esc(S.msg)}</p><button class="pri" data-a="open">Open round</button></div>`;
+  else{
+    const P=m=>S.pool.find(x=>x.mode===m)||{n:0,total:0};
+    h+=`<div class="card"><span class="tag">${esc(R.cat)}</span><p class="q">${esc(R.q)}</p>${["demo","real"].map(m=>`<div class="row"><span>${m==="demo"?"Demo":"Real"} · ${P(m).n} players</span><b>${kes(P(m).total)}</b></div>`).join("")}
+    <label for="ca" style="margin-top:12px">Correct answer (choose when closing)</label><select id="ca"><option value="">Choose…</option><option value="1">Yes</option><option value="0">No</option></select>
+    <p class="msg">${esc(S.msg)}</p><button class="pri" data-a="close">Close round and pay</button></div>`;
+  }
+  h+=`<div class="card"><h2>Withdrawals</h2>`+(S.awd.length?S.awd.map(w=>`<div class="row"><span>${esc(w.ident)}<br><small>${esc(w.phone)}</small><br><b>${kes(w.amt)}</b></span><span><button data-a="wok" data-i="${w.id}">Approve</button> <button class="gh" data-a="wno" data-i="${w.id}">Reject</button></span></div>`).join(""):"<p>No pending requests.</p>")+`<p class="note">Approving only records it. Until M-Pesa payouts are connected, you send the money yourself.</p></div>`;
+  h+=`<div class="card"><div class="row"><span>Your earnings, real money</span><b>${kes(S.sum&&S.sum.real)}</b></div><div class="row"><span>Your earnings, demo</span><b>${kes(S.sum&&S.sum.demo)}</b></div></div>`;
+  return h;
+}
+
+document.addEventListener("input",e=>{if(e.target.id==="amt")S.amt=e.target.value;if(e.target.id==="qt")S.qt=e.target.value});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b||S.busy)return;
+  const a=b.dataset.a;S.msg="";S.ok="";S.busy=true;let reload=false;
+  try{
+    if(a==="tab_up"||a==="tab_in")S.auth=a==="tab_up"?"up":"in";
+    else if(a==="go"){
+      const id=$("id").value.trim(),pw=$("pw").value,up=S.auth==="up";
+      const d=await api(up?"signup":"login","POST",up?{ident:id,phone:$("ph").value.trim(),password:pw}:{ident:id,password:pw});
+      T=d.token;try{localStorage.setItem("be_token",T)}catch(x){}
+      S.page="home";reload=true;
+    }
+    else if(a==="out"){T=null;try{localStorage.removeItem("be_token")}catch(x){}S.me=null;S.page="home"}
+    else if(a==="retry")reload=true;
+    else if(a==="page")S.page=b.dataset.p;
+    else if(a==="area"){S.area=b.dataset.c||null;S.page="home";S.tab="live"}
+    else if(a==="htab")S.tab=b.dataset.t;
+    else if(a==="dep")S.page="tx";
+    else if(a==="mode"){S.mode=b.dataset.m;S.pick=null}
+    else if(a==="yes")S.pick=true;
+    else if(a==="no")S.pick=false;
+    else if(a==="join"){
+      if(S.pick===null)throw new Error("Tap Yes or No first.");
+      await api("entry","POST",{mode:S.mode,ans:S.pick,stake:Math.floor(+$("amt").value)});S.pick=null;S.amt="";reload=true;
+    }
+    else if(a==="addtest"){await api("deposit/test","POST",{amt:Math.floor(+$("tamt").value)});S.ok="Test money added.";reload=true}
+    else if(a==="wd"){await api("withdraw","POST",{amt:Math.floor(+$("wamt").value)});S.ok="Request sent. The admin will approve it.";reload=true}
+    else if(a==="open"){await api("round","POST",{cat:$("cat").value,q:$("qt").value.trim()});S.qt="";reload=true}
+    else if(a==="close"){
+      const v=$("ca").value;if(v==="")throw new Error("Choose the correct answer first.");
+      await api("round/close","POST",{correct:v==="1"});reload=true;
+    }
+    else if(a==="wok"||a==="wno"){await api("admin/withdrawals/"+b.dataset.i,"POST",{approve:a==="wok"});reload=true}
+    else if(a==="seen"){await api("seen","POST");reload=true}
+  }catch(err){S.msg=err.message}
+  S.busy=false;
+  if(reload)await load();else render();
+});
+setInterval(()=>{if(T&&S.me&&!S.busy&&!document.activeElement.matches("input,textarea,select"))load()},15000);
+if(T)load();else render();
+</script>
+</body>
+</html>
