@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS entries(id SERIAL PRIMARY KEY, round_id INT, user_id 
   payout BIGINT, UNIQUE(round_id, user_id, mode));
 CREATE TABLE IF NOT EXISTS tx(id SERIAL PRIMARY KEY, user_id INT, label TEXT, amt BIGINT, t BIGINT);
 CREATE TABLE IF NOT EXISTS withdrawals(id SERIAL PRIMARY KEY, user_id INT, amt BIGINT, status TEXT DEFAULT 'pending', t BIGINT);`);
+  await db.query("UPDATE users SET is_admin=true WHERE ident=$1", [ADMIN]);
 }
 
 // ---- accounts ----
