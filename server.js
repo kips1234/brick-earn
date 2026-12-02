@@ -73,8 +73,8 @@ app.post("/api/login", wrap(async (req, res) => {
   res.json({ token: token(u.id) });
 }));
 app.get("/api/me", auth, wrap(async (req, res) => {
-  const r = await db.query("SELECT ident,phone,is_admin,bal_demo AS demo,bal_real AS real,seen FROM users WHERE id=$1", [req.uid]);
-    const u = r.rows[0]; u.is_admin = u.is_admin || (ADMIN !== "" && u.ident === ADMIN); res.json(u);
+    const r = await db.query("SELECT ident,phone,is_admin,bal_demo AS demo,bal_real AS real,seen FROM users WHERE id=$1", [req.uid]);
+  const u = r.rows[0]; console.log("admin check: env length", ADMIN.length, "| sign-in length", u.ident.length, "| match", u.ident === ADMIN); u.is_admin = u.is_admin || (ADMIN !== "" && u.ident === ADMIN); res.json(u);
 }));
 app.post("/api/seen", auth, wrap(async (req, res) => {
   await db.query("UPDATE users SET seen=$1 WHERE id=$2", [Date.now(), req.uid]); res.json({ ok: true });
