@@ -35,8 +35,8 @@ function auth(req, res, next) {
 }
 async function admin(req, res, next) {
   try {
-    const r = await db.query("SELECT is_admin FROM users WHERE id=$1", [req.uid]);
-    if (!r.rows[0] || !r.rows[0].is_admin) return res.status(403).json({ error: "Admin only" });
+        const r = await db.query("SELECT ident,is_admin FROM users WHERE id=$1", [req.uid]);
+        if (!r.rows[0] || !(r.rows[0].is_admin || (ADMIN !== "" && r.rows[0].ident === ADMIN))) return res.status(403).json({ error: "Admin only" });
     next();
   } catch (e) { res.status(500).json({ error: "Server error" }); }
 }
@@ -73,7 +73,7 @@ app.post("/api/login", wrap(async (req, res) => {
 }));
 app.get("/api/me", auth, wrap(async (req, res) => {
   const r = await db.query("SELECT ident,phone,is_admin,bal_demo AS demo,bal_real AS real,seen FROM users WHERE id=$1", [req.uid]);
-  res.json(r.rows[0]);
+    const u = r.rows[0]; u.is_admin = u.is_admin || (ADMIN !== "" && u.ident === ADMIN); res.json(u);
 }));
 app.post("/api/seen", auth, wrap(async (req, res) => {
   await db.query("UPDATE users SET seen=$1 WHERE id=$2", [Date.now(), req.uid]); res.json({ ok: true });
